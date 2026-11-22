@@ -23,8 +23,13 @@ def single_user_data_page():
         ui.download(dataframe.write_csv().encode("utf-8"), filename=filename)
 
     def view_single_user_data(participant_id, start_date, end_date):
+        if not participant_id or not participant_id.isdigit():
+            ui.notify("Participant ID must be an integer", color="red")
+            return
+        # DynamoDB key is a Number, so cast once and pass the int everywhere.
+        participant_id = int(participant_id)
         auth = FitbitAuth()
-        creds = auth.get_credentials(int(participant_id))
+        creds = auth.get_credentials(participant_id)
         if creds is None:
             ui.notify("No credentials found for this participant ID", color="red")
             return
