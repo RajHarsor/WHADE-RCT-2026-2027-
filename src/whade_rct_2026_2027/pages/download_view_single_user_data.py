@@ -1,8 +1,19 @@
+from datetime import datetime
+
 from nicegui import ui
-from sympy import re
 
 from ..components import top_bar
 from ..functions.fitbit_functions import *
+
+
+def is_valid_date(value):
+    if not value:
+        return False
+    try:
+        datetime.strptime(value, "%Y-%m-%d")
+    except ValueError:
+        return False
+    return True
 
 
 @ui.page("/single_user_data")
@@ -71,11 +82,7 @@ def single_user_data_page():
             with (
                 ui.input(
                     label="Start Date (YYYY-MM-DD)",
-                    validation={
-                        "Must be a valid date (YYYY-MM-DD)": lambda x: bool(
-                            re.match(r"^\d{4}-\d{2}-\d{2}$", x)
-                        )
-                    },
+                    validation={"Must be a valid date (YYYY-MM-DD)": is_valid_date},
                 )
                 .props("clearable")
                 .classes("w-full") as start_date_input
@@ -91,11 +98,7 @@ def single_user_data_page():
             with (
                 ui.input(
                     label="End Date (YYYY-MM-DD)",
-                    validation={
-                        "Must be a valid date (YYYY-MM-DD)": lambda x: bool(
-                            re.match(r"^\d{4}-\d{2}-\d{2}$", x)
-                        )
-                    },
+                    validation={"Must be a valid date (YYYY-MM-DD)": is_valid_date},
                 )
                 .props("clearable")
                 .classes("w-full") as end_date_input

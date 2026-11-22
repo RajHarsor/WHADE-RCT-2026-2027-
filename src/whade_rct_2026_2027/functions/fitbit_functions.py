@@ -1,4 +1,5 @@
 import time
+import json
 import requests
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -767,6 +768,13 @@ class FitbitAuth:
                         return 0
                 return value
 
+            def as_json(value):
+                # Nested dicts/lists become polars structs, which fail to build when
+                # points have different (or empty) shapes. Store them as JSON text.
+                if isinstance(value, (dict, list)):
+                    return json.dumps(value, default=str) if value else None
+                return value
+
             exercise_hr_zone_duration_lightTime_seconds = parse_seconds(heart_rate_zone_durations.get("lightTime", 0))
             exercise_hr_zone_duration_moderateTime_seconds = parse_seconds(heart_rate_zone_durations.get("moderateTime", 0))
             exercise_hr_zone_duration_vigorousTime_seconds = parse_seconds(heart_rate_zone_durations.get("vigorousTime", 0))
@@ -776,10 +784,10 @@ class FitbitAuth:
                 "exercise_recording_method": str(exercise_recording_method),
                 "exercise_type": str(exercise_type),
                 "exercise_duration_seconds": exercise_duration_seconds,
-                "exercise_start_time": exercise_start_time,
-                "exercise_end_time": exercise_end_time,
-                "exercise_avg_heart_rate": exercise_avg_heart_rate,
-                "exercise_active_zone_minutes": exercise_active_zone_minutes,
+                "exercise_start_time": as_json(exercise_start_time),
+                "exercise_end_time": as_json(exercise_end_time),
+                "exercise_avg_heart_rate": as_json(exercise_avg_heart_rate),
+                "exercise_active_zone_minutes": as_json(exercise_active_zone_minutes),
                 "exercise_hr_zone_duration_lightTime_seconds": exercise_hr_zone_duration_lightTime_seconds,
                 "exercise_hr_zone_duration_moderateTime_seconds": exercise_hr_zone_duration_moderateTime_seconds,
                 "exercise_hr_zone_duration_vigorousTime_seconds": exercise_hr_zone_duration_vigorousTime_seconds,
