@@ -175,10 +175,13 @@ def calculate_discrepency_score(partner_df, common_partners_df):
             p2_steps = partner_df.filter(pl.col('ID') == p2).select('Steps').item()
 
             if p1_race == 6 and p2_race == 6:
+                # If both partners are white
                 score = (0.6 * abs(p1_steps - p2_steps)) + (0.4 * abs(p1_age - p2_age))
             elif p1_race != p2_race:
+                # If partners are of different races
                 score = (0.5 * abs(p1_steps - p2_steps)) + (0.25 * abs(p1_age - p2_age)) + 0.25
             else:
+                # If partners are of the same race but not both white
                 score = (0.5 * abs(p1_steps - p2_steps)) + (0.25 * abs(p1_age - p2_age))
             row_scores.append(score)
         discrepancy_scores.append(row_scores)
