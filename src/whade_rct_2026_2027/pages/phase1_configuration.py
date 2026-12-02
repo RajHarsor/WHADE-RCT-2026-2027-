@@ -220,7 +220,7 @@ def phase1_configuration_page():
         
         # run randomization
         try:
-            path_to_output, missing_participants = run_randomization_analysis(baseline_df, coach_availability_df, int(seed_box.value))
+            path_to_output, missing_participants = run_randomization_analysis(baseline_df, coach_availability_df, int(seed_box.value), int(num_participants_input.value), int(num_participants_partner_input.value))
             # Let the user choose where to save the output file using ui.download
             #ui.notify('Randomization completed successfully!', color='green')
             # save to s3

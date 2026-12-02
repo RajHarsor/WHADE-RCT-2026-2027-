@@ -120,11 +120,11 @@ def build_coach_counts(coach_df, partner_assignments=None, individual_assignment
     ])
 
 
-def setup_randomization(baseline_df, seed):
+def setup_randomization(baseline_df, seed, individual_count=14, partner_count=28):
     """Split participants into partner/individual groups using randomization."""
     random.seed(seed)
-    partner = ['partner'] * 28
-    individual = ['individual'] * 14
+    partner = ['partner'] * partner_count
+    individual = ['individual'] * individual_count
     randomization_list = partner + individual
     random.shuffle(randomization_list)
     
@@ -388,7 +388,7 @@ def assign_participants(common_partners_df, coach_limits=None, max_pairs=14):
 
 
 
-def main(baseline: pl.DataFrame, coach: pl.DataFrame, seed: int):
+def main(baseline: pl.DataFrame, coach: pl.DataFrame, seed: int, individual_count=14, partner_count=28):
     """Run the complete assignment analysis."""
     baseline_df, coach_df = load_data(baseline, coach)
     
@@ -404,7 +404,7 @@ def main(baseline: pl.DataFrame, coach: pl.DataFrame, seed: int):
     print(f"\nTotal coach availability slots: {total_availability}")
     print(f"Time slots with coach coverage: {len(slots_with_coach)}")
     
-    individuals_df, partner_df = setup_randomization(baseline_df, seed)
+    individuals_df, partner_df = setup_randomization(baseline_df, seed, individual_count, partner_count)
     print(f"\nPartner participants: {partner_df.height}")
     print(f"Individual participants: {individuals_df.height}")
     
