@@ -147,7 +147,7 @@ def get_common_partners_per_time(partner_df):
     rows = []
     for column_name in availability_columns:
         available_ids = (
-            partner_df.filter(pl.col(column_name) == 1)
+            partner_df.filter(pl.col(column_name).cast(pl.Utf8) == '1')
             .get_column('ID')
             .sort()
             .to_list()
@@ -205,7 +205,7 @@ def add_available_individuals(common_partners_df, individuals_df):
     individual_lookup = {}
     individual_columns = [col for col in individuals_df.columns if col.startswith(('S', 'M', 'T', 'W', 'Th', 'F'))]
     for col in individual_columns:
-        available_individuals = individuals_df.filter(pl.col(col) == 1).get_column('ID').sort().to_list()
+        available_individuals = individuals_df.filter(pl.col(col).cast(pl.Utf8) == '1').get_column('ID').sort().to_list()
         individual_lookup[col] = available_individuals
     
     available_individuals = [individual_lookup.get(ts, []) for ts in common_partners_df.get_column('time_slot').to_list()]
