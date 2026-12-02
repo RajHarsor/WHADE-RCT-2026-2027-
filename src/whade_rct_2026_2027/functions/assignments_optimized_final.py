@@ -203,7 +203,7 @@ def add_available_coaches(common_partners_df, coach_df):
 def add_available_individuals(common_partners_df, individuals_df):
     """Map individual availability to time slots."""
     individual_lookup = {}
-    individual_columns = [col for col in individuals_df.columns if col.startswith(('S', 'M', 'T', 'W', 'Th'))]
+    individual_columns = [col for col in individuals_df.columns if col.startswith(('S', 'M', 'T', 'W', 'Th', 'F'))]
     for col in individual_columns:
         available_individuals = individuals_df.filter(pl.col(col) == 1).get_column('ID').sort().to_list()
         individual_lookup[col] = available_individuals
