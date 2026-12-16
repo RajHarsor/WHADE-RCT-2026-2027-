@@ -559,7 +559,16 @@ class FitbitAuth:
                 **activity_minutes,
             })
             
-        df = polars.DataFrame(results)
+        df = polars.DataFrame(
+            results,
+            schema={
+                "date": polars.String,
+                "active_minutes": polars.Float64,
+                "light_active_minutes": polars.Float64,
+                "moderate_active_minutes": polars.Float64,
+                "vigorous_active_minutes": polars.Float64,
+            },
+        )
         return data, df
 
     def get_intraday_heartrate(self, participant_id, creds, date):
