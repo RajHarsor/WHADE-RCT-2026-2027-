@@ -46,7 +46,7 @@ def send_sms():
     with ui.row().classes('w-full justify-center gap-15'):
         with ui.column().classes():
             participant_id_input = ui.input(label='Participant ID').classes('w-100')
-            message_type = ui.select(label='Message Type', options=['Hello from the Project INSIGHT Team! This is a test message.', 'Custom Message']).classes('w-100')
+            message_type = ui.select(label='Message Type', options=['Hello from the Project WHADE Team! This is a test message.', 'Custom Message']).classes('w-100')
             ui.button('Search For Participant', on_click=lambda: handle_search_for_participant(participant_id_input.value, message_type.value)).props('color=blue').classes('w-100')
         with ui.column().classes():
             participant_phone_number_container = ui.column().classes('w-100')
