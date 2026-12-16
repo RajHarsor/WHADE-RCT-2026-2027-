@@ -33,7 +33,7 @@ async def show_update_status(status_label, current_version):
             f"Version {current_version} · Update required (GitHub: {github_version})"
         )
     else:
-        status_label.set_text(f"Version {current_version} · Up to date")
+        status_label.set_text(f"Current Version {current_version} · Up to date")
 
 @ui.page('/')
 def home_page():
