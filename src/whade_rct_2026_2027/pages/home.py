@@ -4,12 +4,49 @@ import asyncio
 from ..functions.config_save import ConfigSaver
 import json
 from datetime import datetime
+from importlib.metadata import version
+import tomllib
+from urllib.request import urlopen
 
 config_saver = ConfigSaver()
+GITHUB_PYPROJECT_URL = (
+    "https://raw.githubusercontent.com/RajHarsor/WHADE-RCT-2026-2027-/main/pyproject.toml"
+)
+
+
+def get_github_version():
+    with urlopen(GITHUB_PYPROJECT_URL, timeout=5) as response:
+        return tomllib.loads(response.read().decode())["project"]["version"]
+
+
+async def show_update_status(status_label, current_version):
+    try:
+        github_version = await asyncio.to_thread(get_github_version)
+    except (OSError, UnicodeDecodeError, KeyError, tomllib.TOMLDecodeError) as error:
+        status_label.set_text(
+            f"Version {current_version} · Update status unavailable: {error}"
+        )
+        return
+
+    if current_version != github_version:
+        status_label.set_text(
+            f"Version {current_version} · Update required (GitHub: {github_version})"
+        )
+    else:
+        status_label.set_text(f"Version {current_version} · Up to date")
 
 @ui.page('/')
 def home_page():
     top_bar.top_bar("WHADE RCT Management Dashboard")
+    current_version = version("whade-rct-2026-2027")
+    version_status = ui.label(f"Version {current_version} · Checking for updates").classes(
+        'w-full text-center text-sm text-gray-500'
+    )
+    ui.timer(
+        0,
+        lambda: asyncio.create_task(show_update_status(version_status, current_version)),
+        once=True,
+    )
     
     with ui.row().classes('justify-center w-full'):
         # Phase 1
